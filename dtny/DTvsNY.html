@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💘 Love Timer</title>
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto; background:linear-gradient(135deg,#ffd6e8,#fff6d6); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:18px;}
+    .card{max-width:860px;width:100%; background:rgba(255,255,255,.75); backdrop-filter:blur(10px); border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.12); overflow:hidden;}
+    header{padding:26px 26px 10px;}
+    h1{margin:0;font-size:28px;}
+    .sub{margin:8px 0 0;color:#444}
+    .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:16px; padding:16px 26px 26px;}
+    @media (max-width:780px){.grid{grid-template-columns:1fr}}
+    .box{background:white;border-radius:18px;padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .timer{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px;}
+    .t{border-radius:16px; padding:14px; background:#fff0f6; text-align:center}
+    .num{font-size:28px;font-weight:700}
+    .lab{font-size:12px;color:#666;margin-top:6px}
+    .msg{line-height:1.6; color:#333}
+    .photos{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px;}
+    .photos img{width:100%; height:140px; object-fit:cover; border-radius:14px;}
+    footer{padding:0 26px 22px; color:#666; font-size:12px}
+    .btn{display:inline-block; margin-top:10px; padding:10px 14px; border-radius:14px; background:#ff4d8d; color:white; text-decoration:none; font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <h1>💖 <span id="nameA">Anh</span> & <span id="nameB">Em</span></h1>
+      <p class="sub">Tụi mình đã bên nhau được:</p>
+    </header>
+
+    <div class="grid">
+      <div class="box">
+        <div class="timer" id="timer">
+          <div class="t"><div class="num" id="days">0</div><div class="lab">Ngày</div></div>
+          <div class="t"><div class="num" id="hours">0</div><div class="lab">Giờ</div></div>
+          <div class="t"><div class="num" id="mins">0</div><div class="lab">Phút</div></div>
+          <div class="t"><div class="num" id="secs">0</div><div class="lab">Giây</div></div>
+        </div>
+
+        <a class="btn" href="#" id="btnLove">Bấm để xem lời nhắn 💌</a>
+
+        <p class="msg" id="loveNote" style="display:none; margin-top:12px;">
+          Em yêu à, cảm ơn em vì đã đến và ở lại. Năm nay mình cùng nhau đi thêm một chuyến thật dài,
+          chụp thật nhiều ảnh, và yêu nhau nhẹ nhàng hơn mỗi ngày. 💗
+        </p>
+      </div>
+
+      <div class="box">
+        <b>📅 Ngày bắt đầu yêu:</b> <span id="startText"></span><br/>
+        <b>🎯 Kế hoạch chung năm nay:</b>
+        <div class="msg" style="margin-top:8px">
+          1 chuyến du lịch 2 người • 1 mục tiêu tiết kiệm chung • 12 “date” (mỗi tháng 1 lần) • 1 món quà kỷ niệm
+        </div>
+
+        <div class="photos">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1520857014576-2c4f4c972b57?w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=900&q=80" alt="">
+        </div>
+        <div style="margin-top:10px; color:#666; font-size:12px">
+          Tip: bạn có thể thay ảnh bằng link ảnh của 2 bạn (Google Photos/Drive public link).
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Made with 💘 — Chúc Valentine 14/2 thật hạnh phúc.
+    </footer>
+  </div>
+
+<script>
+  // ✅ CHỈ CẦN SỬA 3 DÒNG NÀY
+  const A = "Đình Thường";         // tên bạn
+  const B = "Như Ý";          // tên người yêu
+  const startDate = "2026-02-07T00:00:00"; // ngày bắt đầu yêu (YYYY-MM-DD)
+
+  document.getElementById("nameA").textContent = A;
+  document.getElementById("nameB").textContent = B;
+
+  const start = new Date(startDate);
+  document.getElementById("startText").textContent =
+    start.toLocaleDateString("vi-VN", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+
+  function tick(){
+    const now = new Date();
+    let diff = now - start;
+    if(diff < 0) diff = 0;
+
+    const totalSeconds = Math.floor(diff/1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("mins").textContent = mins;
+    document.getElementById("secs").textContent = secs;
+  }
+  tick(); setInterval(tick, 1000);
+
+  document.getElementById("btnLove").addEventListener("click", (e)=>{
+    e.preventDefault();
+    const note = document.getElementById("loveNote");
+    note.style.display = (note.style.display === "none") ? "block" : "none";
+  });
+</script>
+</body>
+</html>
